@@ -1,0 +1,23 @@
+/* === Seat grid (supports up to 25 seats per row) === */
+.seat-grid{ overflow-x: auto; padding-bottom: .5rem; }
+.seat-grid .seat-row{
+  display: grid;
+  grid-template-columns: 28px repeat(var(--cols), minmax(32px, 1fr));
+  gap: .35rem;
+  align-items: center;
+}
+.seat-grid .seat-index{ text-align: right; padding-right: .25rem; user-select: none; }
+.seat-grid .seat{ display: flex; justify-content: center; }
+.seat-grid .seat-btn{ width: 100%; min-width: 32px; padding: .35rem 0; }
+
+/* Slightly tighten on very small screens; allow horizontal scroll if still too many seats */
+@media (max-width: 576px){
+  .seat-grid .seat-row{
+    grid-template-columns: 24px repeat(var(--cols), minmax(28px, 1fr));
+    gap: .25rem;
+  }
+  .seat-grid .seat-btn{ padding: .3rem 0; min-width: 28px; }
+}
+
+/* Ensure rows don't wrap awkwardly */
+.seat-grid .seat-row{ white-space: nowrap; } 

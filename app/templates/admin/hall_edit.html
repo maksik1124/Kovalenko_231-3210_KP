@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Редактировать зал{% endblock %}
+{% block content %}
+<h1 class="mb-3">Редактировать зал</h1>
+
+<div class="card p-3 shadow-sm">
+  <form method="post" class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">Название</label>
+      <input name="name" class="form-control" value="{{ hall.name }}" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Рядов</label>
+      <input name="rows" type="number" class="form-control" value="{{ hall.rows }}" min="1" max="50">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Мест в ряду</label>
+      <input name="cols" type="number" class="form-control" value="{{ hall.cols }}" min="1" max="50">
+    </div>
+    <div class="col-12">
+      <button class="btn btn-primary">Сохранить</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('admin.halls') }}">Назад</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

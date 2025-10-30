@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+{% block title %}Админ-панель{% endblock %}
+{% block content %}
+<h1 class="mb-4">Админ-панель</h1>
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="fs-1">{{ films }}</div>
+        <div class="text-muted">Фильмы</div>
+        <a class="btn btn-outline-primary btn-sm mt-2" href="{{ url_for('admin.films') }}">Открыть</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="fs-1">{{ halls }}</div>
+        <div class="text-muted">Залы</div>
+        <a class="btn btn-outline-primary btn-sm mt-2" href="{{ url_for('admin.halls') }}">Открыть</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="fs-1">{{ seances }}</div>
+        <div class="text-muted">Сеансы</div>
+        <a class="btn btn-outline-primary btn-sm mt-2" href="{{ url_for('admin.seances') }}">Открыть</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="fs-1">{{ bookings }}</div>
+        <div class="text-muted">Бронирования</div>
+        <a class="btn btn-outline-primary btn-sm mt-2" href="{{ url_for('admin.bookings') }}">Открыть</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

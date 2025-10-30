@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Оплата{% endblock %}
+{% block content %}
+<h1>Оплата (символическая)</h1>
+<p>Сеанс #{{ booking.seance_id }}, место {{ booking.seat_row }}-{{ booking.seat_col }}, статус: {{ booking.status }}</p>
+<form method="post">
+  <button class="btn btn-success">Подтвердить оплату</button>
+</form>
+{% endblock %}

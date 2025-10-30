@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ film.title }}{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    {% if film.poster_path %}
+    <img class="img-fluid rounded shadow-sm" src="{{ url_for('static', filename=film.poster_path) }}" alt="{{ film.title }}">
+    {% endif %}
+  </div>
+  <div class="col-md-8">
+    <h1>{{ film.title }}</h1>
+    <p class="text-muted">{{ film.genre or "" }} {% if film.age_rating %} • {{ film.age_rating }}{% endif %}</p>
+    <p>{{ film.description }}</p>
+    <p>Длительность: {{ film.duration_min }} мин.</p>
+    <h3>Сеансы</h3>
+    <ul class="list-group">
+    {% for s in seances %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <span>{{ s.start_time.strftime("%d.%m %H:%M") }} — зал {{ s.hall.name }}</span>
+        <span>
+          <span class="badge bg-primary rounded-pill me-2">{{ s.price }} ₽</span>
+          {% if current_user.is_authenticated %}
+            <a class="btn btn-sm btn-success" href="{{ url_for('main.book', seance_id=s.id) }}">Забронировать</a>
+          {% else %}
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('auth.login') }}">Войдите</a>
+          {% endif %}
+        </span>
+      </li>
+    {% else %}
+      <li class="list-group-item">Нет ближайших сеансов.</li>
+    {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

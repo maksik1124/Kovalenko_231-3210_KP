@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Редактирование сеанса{% endblock %}
+{% block content %}
+<h1 class="mb-3">Редактирование сеанса</h1>
+<div class="card p-3 shadow-sm">
+  <form method="post" class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">Фильм</label>
+      <select name="film_id" class="form-select">
+        {% for f in films %}
+          <option value="{{ f.id }}" {% if f.id == s.film_id %}selected{% endif %}>{{ f.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Зал</label>
+      <select name="hall_id" class="form-select">
+        {% for h in halls %}
+          <option value="{{ h.id }}" {% if h.id == s.hall_id %}selected{% endif %}>{{ h.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Начало</label>
+      <input type="datetime-local" name="start_time" class="form-control" value="{{ s.start_time.strftime('%Y-%m-%dT%H:%M') }}">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Цена</label>
+      <input type="number" name="price" class="form-control" value="{{ s.price }}">
+    </div>
+    <div class="col-12 d-flex gap-2">
+      <button class="btn btn-primary">Сохранить</button>
+      <a class="btn btn-secondary" href="{{ url_for('admin.seances') }}">Отмена</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

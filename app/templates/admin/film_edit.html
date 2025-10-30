@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Редактировать фильм{% endblock %}
+{% block content %}
+<h1 class="mb-3">Редактировать фильм</h1>
+
+<div class="card p-3 shadow-sm">
+  <form method="post" enctype="multipart/form-data" class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Название</label>
+      <input name="title" class="form-control" value="{{ film.title }}" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Длительность (мин)</label>
+      <input name="duration" type="number" class="form-control" value="{{ film.duration_min }}">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Возраст</label>
+      <input name="age_rating" class="form-control" value="{{ film.age_rating }}">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Жанр</label>
+      <input name="genre" class="form-control" value="{{ film.genre }}">
+    </div>
+    <div class="col-12">
+      <label class="form-label">Описание</label>
+      <textarea name="description" class="form-control" rows="4">{{ film.description }}</textarea>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label d-block">Текущая обложка</label>
+      {% if film.poster_path %}
+        <img src="{{ url_for('static', filename=film.poster_path) }}" class="img-thumbnail mb-2" style="max-height:180px; width:auto;">
+      {% else %}
+        <div class="text-muted mb-2">Нет обложки</div>
+      {% endif %}
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="removePoster" name="remove_poster" value="1">
+        <label class="form-check-label" for="removePoster">Удалить текущую обложку</label>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <label class="form-label d-block">Новая обложка</label>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="poster_source" id="ps_keep" value="keep" checked>
+        <label class="form-check-label" for="ps_keep">Оставить как есть</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="poster_source" id="ps_file" value="file">
+        <label class="form-check-label" for="ps_file">Загрузить файл</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="poster_source" id="ps_url" value="url">
+        <label class="form-check-label" for="ps_url">Ссылка (URL)</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="poster_source" id="ps_none" value="none">
+        <label class="form-check-label" for="ps_none">Сбросить (без обложки)</label>
+      </div>
+
+      <div class="row g-2 mt-2" id="poster_inputs">
+        <div class="col-md-6">
+          <input type="file" name="poster_file" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp" disabled>
+        </div>
+        <div class="col-md-6">
+          <input type="url" name="poster_url" class="form-control" placeholder="https://example.com/image.jpg" disabled>
+        </div>
+      </div>
+      <div class="form-text">Поддерживаются: jpg, jpeg, png, gif, webp. Лимит 8 МБ.</div>
+    </div>
+
+    <div class="col-12">
+      <button class="btn btn-primary">Сохранить</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('admin.films') }}">Назад</a>
+    </div>
+  </form>
+</div>
+
+<script>
+(function(){
+  const radios = document.querySelectorAll('input[name="poster_source"]');
+  const fileInput = document.querySelector('input[name="poster_file"]');
+  const urlInput = document.querySelector('input[name="poster_url"]');
+  function update(){
+    const v = document.querySelector('input[name="poster_source"]:checked').value;
+    if (v === 'file') { fileInput.disabled = false; urlInput.disabled = true; }
+    else if (v === 'url') { fileInput.disabled = true; urlInput.disabled = false; }
+    else { fileInput.disabled = true; urlInput.disabled = true; }
+  }
+  radios.forEach(r => r.addEventListener('change', update));
+  update();
+})();
+</script>
+
+{% endblock %}

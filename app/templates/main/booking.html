@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Выбор мест{% endblock %}
+{% block content %}
+<h1>Выбор мест — {{ seance.film.title }} ({{ seance.start_time.strftime("%d.%m %H:%M") }}, зал {{ seance.hall.name }})</h1>
+<form method="post">
+  <div class="seat-grid mb-3">
+    {% for r in range(1, seance.hall.rows+1) %}
+      <div class="seat-row mb-2" style="--cols: {{ seance.hall.cols }};">
+        <div class="seat-index text-muted">{{ r }}</div>
+        {% for c in range(1, seance.hall.cols+1) %}
+          {% set taken = (r, c) in busy %}
+          <div class="seat">
+            <input class="btn-check" type="checkbox" id="s{{r}}_{{c}}" name="seats" value="{{ r }}-{{ c }}" {% if taken %}disabled{% endif %}>
+            <label class="btn btn-sm {% if taken %}btn-secondary disabled{% else %}btn-outline-success{% endif %} seat-btn" for="s{{r}}_{{c}}">{{ c }}</label>
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+  <button class="btn btn-success">Забронировать выбранные места</button>
+</form>
+<p class="text-muted mt-2">Серые места заняты. Можно выбрать сразу несколько мест и оформить одним действием.</p>
+{% endblock %}

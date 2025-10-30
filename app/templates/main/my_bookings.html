@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Мои бронирования{% endblock %}
+{% block content %}
+<h1>Мои бронирования</h1>
+<table class="table table-hover">
+  <thead><tr><th>Дата</th><th>Фильм</th><th>Зал</th><th>Место</th><th>Статус</th></tr></thead>
+  <tbody>
+  {% for b in bookings %}
+    <tr>
+      <td>{{ b.seance.start_time.strftime("%d.%m %H:%M") }}</td>
+      <td>{{ b.seance.film.title }}</td>
+      <td>{{ b.seance.hall.name }}</td>
+      <td>{{ b.seat_row }}-{{ b.seat_col }}</td>
+      <td><span class="badge {% if b.status=='Оплачен' %}bg-success{% else %}bg-warning text-dark{% endif %}">{{ b.status }}</span></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if current_user.has_role('admin') %}
+  <a class="btn btn-outline-secondary" href="{{ url_for('main.report_csv') }}">Скачать отчёт по популярности фильмов (CSV)</a>
+{% endif %}
+{% endblock %}

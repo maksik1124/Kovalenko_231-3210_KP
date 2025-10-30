@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Залы{% endblock %}
+{% block content %}
+<h1 class="mb-3">Залы</h1>
+
+<div class="card p-3 mb-4 shadow-sm">
+  <form method="post" class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">Название</label>
+      <input name="name" class="form-control" placeholder="Зал 1" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Рядов</label>
+      <input name="rows" type="number" class="form-control" value="10" min="1" max="50">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Мест в ряду</label>
+      <input name="cols" type="number" class="form-control" value="12" min="1" max="50">
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+      <button class="btn btn-primary">Добавить зал</button>
+    </div>
+  </form>
+</div>
+
+<div class="card p-3 shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Название</th>
+          <th>Рядов</th>
+          <th>Мест в ряду</th>
+          <th class="text-end">Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for h in halls %}
+        <tr>
+          <td>{{ h.id }}</td>
+          <td>{{ h.name }}</td>
+          <td>{{ h.rows }}</td>
+          <td>{{ h.cols }}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin.hall_edit', hall_id=h.id) }}">Редактировать</a>
+            <form method="post" action="{{ url_for('admin.hall_delete', hall_id=h.id) }}" class="d-inline" onsubmit="return confirm('Удалить зал {{ h.name }}?')">
+              <button class="btn btn-sm btn-outline-danger">Удалить</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
